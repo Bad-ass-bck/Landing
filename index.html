@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan Universel - Transformez Votre Avenir</title>
+    <meta name="description" content="Découvrez le Plan Universel. Une solution rapide, simple et claire pour atteindre vos objectifs.">
+    
+    <!-- Police Google Fonts (Inter pour un rendu moderne et lisible) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- VARIABLES & RESET --- */
+        :root {
+            --primary-color: #4F46E5; /* Indigo vibrant */
+            --primary-hover: #4338ca;
+            --accent-color: #10B981; /* Vert émeraude pour la confiance */
+            --bg-color: #F3F4F6;
+            --text-main: #1F2937;
+            --text-light: #6B7280;
+            --white: #FFFFFF;
+            --gradient-main: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4c1d95 100%);
+            --shadow-card: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius: 8px;
+            --max-width: 1200px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+
+        /* --- UTILITAIRES --- */
+        .container {
+            width: 90%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            font-weight: 600;
+            border-radius: var(--radius);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: var(--white);
+            box-shadow: 0 4px 6px rgba(79, 70, 229, 0.4);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(79, 70, 229, 0.5);
+        }
+
+        .section-padding {
+            padding: 5rem 0;
+        }
+
+        .text-center { text-align: center; }
+
+        /* --- HEADER --- */
+        header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 0;
+            z-index: 10;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--white);
+            letter-spacing: -0.5px;
+        }
+
+        /* --- 1. HERO SECTION --- */
+        .hero {
+            background: var(--gradient-main);
+            color: var(--white);
+            min-height: 90vh; /* Prend presque toute la hauteur */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            z-index: 2;
+            animation: fadeIn Up 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2.5rem;
+            color: #E0E7FF; /* Bleu très pâle pour le texte */
+            opacity: 0.9;
+        }
+
+        /* Cercles décoratifs en arrière-plan */
+        .circle-decor {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .c1 { width: 300px; height: 300px; top: -50px; left: -50px; }
+        .c2 { width: 500px; height: 500px; bottom: -100px; right: -100px; }
+
+        /* --- 2. BÉNÉFICES CLÉS --- */
+        .benefits {
+            background-color: var(--white);
+            margin-top: -4rem; /* Chevauchement visuel */
+            position: relative;
+            z-index: 5;
+            padding-top: 5rem;
+            padding-bottom: 5rem;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .benefit-card {
+            background: var(--bg-color);
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            text-align: center;
+            transition: transform 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            background: var(--white);
+            box-shadow: var(--shadow-card);
+            border-color: #e5e7eb;
+        }
+
+        .icon-box {
+            width: 60px;
+            height: 60px;
+            background-color: #E0E7FF;
+            color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem auto;
+            font-size: 1.5rem;
+        }
+
+        .benefit-card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+        }
+
+        .benefit-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* --- 3. À QUI S'ADRESSE L'OFFRE (CIBLE) --- */
+        .audience {
+            background-color: var(--bg-color);
+        }
+
+        .audience-container {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            flex-direction: row;
+        }
+
+        .audience-text {
+            flex: 1;
+        }
+
+        .audience-image {
+            flex: 1;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
+        }
+
+        .section-title {
+            font-size: 2.25rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--text-main);
+        }
+
+        .tag-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .tag {
+            background-color: #DBEAFE;
+            color: #1E40AF;
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .check-list li {
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            color: var(--text-main);
+        }
+
+        .check-list svg {
+            color: var(--accent-color);
+            margin-right: 0.75rem;
+            flex-shrink: 0;
+        }
+
+        /* --- 4. FORMULAIRE --- */
+        .form-section {
+            background: var(--white);
+        }
+
+        .form-wrapper {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            border: 1px solid #e5e7eb;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-main);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.875rem;
+            border: 1px solid #D1D5DB;
+            border-radius: var(--radius);
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .btn-block {
+            width: 100%;
+            display: block;
+        }
+
+        /* Message de succès (caché par défaut) */
+        .success-message {
+            display: none;
+            background-color: #ECFDF5;
+            color: #065F46;
+            padding: 1rem;
+            border-radius: var(--radius);
+            text-align: center;
+            margin-top: 1rem;
+            border: 1px solid #A7F3D0;
+        }
+
+        /* --- 5. RÉASSURANCE --- */
+        .reassurance {
+            background-color: #111827; /* Fond très sombre */
+            color: var(--white);
+            padding: 4rem 0;
+            border-top: 1px solid #374151;
+        }
+
+        .reassurance-grid {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .reassurance-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 300px;
+        }
+
+        .reassurance-item svg {
+            width: 32px;
+            height: 32px;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+
+        .reassurance-item h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .reassurance-item p {
+            font-size: 0.9rem;
+            color: #9CA3AF;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #0B0F19;
+            color: #6B7280;
+            text-align: center;
+            padding: 2rem 0;
+            font-size: 0.875rem;
+        }
+
+        /* --- MEDIA QUERIES (MOBILE) --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.25rem; }
+            .hero p { font-size: 1.1rem; }
+            
+            .audience-container {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .reassurance-grid {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translate3d(0, 40px, 0);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. HERO SECTION -->
+    <section class="hero">
+        <div class="circle-decor c1"></div>
+        <div class="circle-decor c2"></div>
+
+        <header>
+            <div class="container">
+                <nav>
+                    <div class="logo">Plan Universel.</div>
+                </nav>
+            </div>
+        </header>
+
+        <div class="container hero-content">
+            <h1>La solution unique pour <br>transformer vos ambitions.</h1>
+            <p>Ne cherchez plus. Une méthode éprouvée, simple à mettre en place, pour des résultats concrets dès les premiers jours.</p>
+            <a href="#contact" class="btn btn-primary">Je m'inscris maintenant</a>
+        </div>
+    </section>
+
+    <!-- 2. BÉNÉFICES CLÉS -->
+    <section class="benefits section-padding">
+        <div class="container">
+            <div class="benefits-grid">
+                <!-- Bénéfice 1 : Rapide -->
+                <article class="benefit-card">
+                    <div class="icon-box">
+                        <!-- SVG Lightning -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                    </div>
+                    <h3>Rapide</h3>
+                    <p>Passez à l'action sans perte de temps. Mise en place effective en moins de 24 heures.</p>
+                </article>
+
+                <!-- Bénéfice 2 : Simple -->
+                <article class="benefit-card">
+                    <div class="icon-box">
+                        <!-- SVG Layers/Simple -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                    </div>
+                    <h3>Simple</h3>
+                    <p>Fini la complexité. Une interface intuitive et des processus clairs, sans jargon inutile.</p>
+                </article>
+
+                <!-- Bénéfice 3 : Clair -->
+                <article class="benefit-card">
+                    <div class="icon-box">
+                        <!-- SVG Eye/Clear -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                    </div>
+                    <h3>Clair</h3>
+                    <p>Suivez vos progrès en temps réel. Des objectifs transparents pour une motivation maximale.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. À QUI S'ADRESSE L'OFFRE -->
+    <section class="audience section-padding">
+        <div class="container">
+            <div class="audience-container">
+                <div class="audience-text">
+                    <h2 class="section-title">Pour qui est-ce conçu ?</h2>
+                    <p style="margin-bottom: 1rem; color: var(--text-light);">
+                        Que vous soyez un entrepreneur solitaire ou une équipe structurée, le Plan Universel s'adapte à votre rythme et à vos enjeux.
+                    </p>
+                    
+                    <div class="tag-container">
+                        <span class="tag">Entrepreneurs</span>
+                        <span class="tag">Freelances</span>
+                        <span class="tag">Startups</span>
+                        <span class="tag">Équipes Marketing</span>
+                    </div>
+
+                    <ul class="check-list">
+                        <li>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            Cas d'usage : Lancement de nouveau produit
+                        </li>
+                        <li>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            Cas d'usage : Optimisation de la productivité
+                        </li>
+                        <li>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            Cas d'usage : Gestion de projet simplifiée
+                        </li>
+                    </ul>
+                </div>
+                <div class="audience-image">
+                    <!-- Image générique de haute qualité (Placehold.co avec style) -->
+                    <img src="https://picsum.photos/seed/universalplan/600/400" alt="Équipe travaillant ensemble" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. FORMULAIRE (CTA) -->
+    <section id="contact" class="form-section section-padding">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 2rem;">
+                <h2 class="section-title">Rejoignez le mouvement</h2>
+                <p style="color: var(--text-light);">Remplissez le formulaire ci-dessous pour accéder à votre espace.</p>
+            </div>
+
+            <div class="form-wrapper">
+                <form id="signupForm">
+                    <div class="form-group">
+                        <label for="name">Nom complet</label>
+                        <input type="text" id="name" name="name" placeholder="Jean Dupont" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Adresse email</label>
+                        <input type="email" id="email" name="email" placeholder="jean@exemple.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Numéro de téléphone</label>
+                        <input type="tel" id="phone" name="phone" placeholder="06 12 34 56 78" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">Démarrer maintenant</button>
+                    
+                    <div id="successMessage" class="success-message">
+                        <strong>Inscription réussie !</strong><br>Nous vous contacterons très bientôt.
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. RÉASSURANCE -->
+    <section class="reassurance">
+        <div class="container">
+            <div class="reassurance-grid">
+                <div class="reassurance-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    <h4>100% Sécurisé</h4>
+                    <p>Vos données sont protégées par un chiffrement de haut niveau.</p>
+                </div>
+                <div class="reassurance-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    <h4>Confidentialité</h4>
+                    <p>Nous ne partageons jamais vos informations avec des tiers.</p>
+                </div>
+                <div class="reassurance-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                    <h4>Pas de Spam</h4>
+                    <p>Engagement zéro courrier indésirable. Uniquement de la valeur ajoutée.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Plan Universel. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- Script simple pour simuler l'envoi du formulaire -->
+    <script>
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault(); // Empêche le rechargement de la page
+            
+            const btn = this.querySelector('button[type="submit"]');
+            const originalText = btn.innerText;
+            
+            // Simulation d'état de chargement
+            btn.innerText = "Envoi en cours...";
+            btn.disabled = true;
+            btn.style.opacity = "0.7";
+
+            setTimeout(() => {
+                // Afficher le message de succès
+                document.getElementById('successMessage').style.display = 'block';
+                
+                // Réinitialiser le formulaire
+                this.reset();
+                
+                // Rétablir le bouton
+                btn.innerText = "Inscrit !";
+                btn.style.backgroundColor = "var(--accent-color)";
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
